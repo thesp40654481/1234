@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Firebase 가이드 - LGY 스쿨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .guide-wrap{max-width:860px;margin:0 auto;padding:60px 20px;}
+    .step-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:36px;margin-bottom:24px;}
+    .step-num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--black);color:#fff;border-radius:50%;font-size:16px;font-weight:700;margin-bottom:16px;}
+    .step-card h2{font-size:22px;font-weight:700;letter-spacing:-0.3px;margin-bottom:12px;}
+    .step-card p{font-size:15px;color:var(--gray);line-height:1.8;margin-bottom:16px;}
+    .code-block{background:#1d1d1f;color:#f8f8f2;border-radius:12px;padding:20px 24px;font-family:monospace;font-size:13px;line-height:1.8;overflow-x:auto;margin:16px 0;}
+    .code-block .kw{color:#ff79c6;}
+    .code-block .str{color:#f1fa8c;}
+    .code-block .fn{color:#50fa7b;}
+    .code-block .cm{color:#6272a4;}
+    .tip-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:16px 20px;margin:16px 0;}
+    .tip-box p{font-size:14px;color:#0369a1;line-height:1.7;margin:0;}
+    .warn-box{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:16px 20px;margin:16px 0;}
+    .warn-box p{font-size:14px;color:#92400e;line-height:1.7;margin:0;}
+    .step-list{list-style:none;padding:0;}
+    .step-list li{display:flex;gap:12px;margin-bottom:10px;font-size:15px;color:var(--gray);line-height:1.6;}
+    .step-list li::before{content:'✓';color:var(--blue);font-weight:700;flex-shrink:0;}
+    .tag{display:inline-block;background:var(--light-gray);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-size:12px;font-family:monospace;color:var(--black);margin:2px;}
+  </style>
+</head>
+<body>
+<nav class="apple-nav" id="apple-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">🎓 LGY</a>
+    <div class="nav-links">
+      <a href="school-intro.html" class="nav-link">학교소개</a>
+      <a href="department.html" class="nav-link">학과소개</a>
+      <a href="portfolio.html" class="nav-link">포트폴리오</a>
+      <a href="companies.html" class="nav-link">관련회사</a>
+      <a href="school-life.html" class="nav-link">학교생활</a>
+      <a href="board.html" class="nav-link">게시판</a>
+    </div>
+    <div class="nav-icons"><span class="nav-icon">🔍</span></div>
+  </div>
+</nav>
+
+<div style="margin-top:44px;background:linear-gradient(135deg,#ff6d00,#ffab40);padding:60px 20px;text-align:center;">
+  <p style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.8);margin-bottom:8px;letter-spacing:1px;">FIREBASE GUIDE</p>
+  <h1 style="font-size:clamp(32px,5vw,56px);font-weight:700;color:#fff;letter-spacing:-1px;margin-bottom:12px;">🔥 Firebase<br/>게시판 구축 가이드</h1>
+  <p style="font-size:17px;color:rgba(255,255,255,0.85);max-width:500px;margin:0 auto;">단계별로 따라하면 실제 데이터베이스와 연결되는<br/>게시판을 완성할 수 있습니다.</p>
+</div>
+
+<div class="guide-wrap">
+
+  <!-- 개요 -->
+  <div style="background:var(--light-gray);border-radius:18px;padding:28px;margin-bottom:32px;">
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:12px;">📋 전체 구축 순서</h2>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;">
+      <div style="background:#fff;border-radius:12px;padding:16px 8px;border:1px solid var(--border);"><div style="font-size:24px;margin-bottom:6px;">1️⃣</div><div style="font-size:13px;font-weight:600;">Firebase<br/>프로젝트 생성</div></div>
+      <div style="background:#fff;border-radius:12px;padding:16px 8px;border:1px solid var(--border);"><div style="font-size:24px;margin-bottom:6px;">2️⃣</div><div style="font-size:13px;font-weight:600;">Firestore<br/>DB 설정</div></div>
+      <div style="background:#fff;border-radius:12px;padding:16px 8px;border:1px solid var(--border);"><div style="font-size:24px;margin-bottom:6px;">3️⃣</div><div style="font-size:13px;font-weight:600;">SDK<br/>설치 & 초기화</div></div>
+      <div style="background:#fff;border-radius:12px;padding:16px 8px;border:1px solid var(--border);"><div style="font-size:24px;margin-bottom:6px;">4️⃣</div><div style="font-size:13px;font-weight:600;">CRUD<br/>코드 작성</div></div>
+      <div style="background:#fff;border-radius:12px;padding:16px 8px;border:1px solid var(--border);"><div style="font-size:24px;margin-bottom:6px;">5️⃣</div><div style="font-size:13px;font-weight:600;">보안 규칙<br/>설정</div></div>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <h2>Firebase 프로젝트 생성</h2>
+    <p>구글 계정으로 Firebase Console에 접속해 새 프로젝트를 만듭니다.</p>
+    <ul class="step-list">
+      <li><a href="https://console.firebase.google.com" target="_blank" style="color:var(--blue);">console.firebase.google.com</a> 접속</li>
+      <li>"프로젝트 추가" 클릭 → 프로젝트 이름 입력 (예: <span class="tag">lgy-school-board</span>)</li>
+      <li>Google Analytics 사용 여부 선택 (선택사항) → "프로젝트 만들기"</li>
+      <li>프로젝트 생성 완료 후 콘솔 화면으로 이동</li>
+    </ul>
+    <div class="tip-box"><p>💡 <strong>무료 Spark 플랜</strong>으로 시작하면 됩니다. 소규모 학교 홈페이지는 무료 플랜으로 충분합니다.</p></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <h2>Firestore Database 설정</h2>
+    <p>Firebase의 NoSQL 데이터베이스인 Firestore를 활성화합니다.</p>
+    <ul class="step-list">
+      <li>왼쪽 메뉴 → <strong>빌드 → Firestore Database</strong> 클릭</li>
+      <li>"데이터베이스 만들기" 클릭</li>
+      <li>위치 선택: <span class="tag">asia-northeast3 (서울)</span> 권장</li>
+      <li>시작 모드: <strong>테스트 모드</strong> 선택 (나중에 보안 규칙 수정)</li>
+      <li>"사용 설정" 클릭 후 Firestore 콘솔 확인</li>
+    </ul>
+    <div style="background:#1d1d1f;border-radius:12px;padding:16px 20px;margin-top:16px;">
+      <p style="color:#6272a4;font-size:12px;margin-bottom:8px;">// Firestore 데이터 구조 (컬렉션 → 문서)</p>
+      <p style="color:#f8f8f2;font-size:13px;font-family:monospace;line-height:1.8;">
+        📁 <span style="color:#ff79c6;">posts</span> (컬렉션)<br/>
+        &nbsp;&nbsp;📄 <span style="color:#f1fa8c;">post001</span> (문서 ID)<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;title: <span style="color:#50fa7b;">"2학기 수강신청 안내"</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;content: <span style="color:#50fa7b;">"내용..."</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;author: <span style="color:#50fa7b;">"교학처"</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;category: <span style="color:#50fa7b;">"notice"</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;createdAt: <span style="color:#50fa7b;">Timestamp</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;views: <span style="color:#bd93f9;">0</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <h2>Firebase SDK 설치 및 초기화</h2>
+    <p>웹 앱에 Firebase를 등록하고 설정 코드를 추가합니다.</p>
+    <ul class="step-list">
+      <li>Firebase 콘솔 → 프로젝트 설정 → "앱 추가" → 웹(<span class="tag">&lt;/&gt;</span>) 선택</li>
+      <li>앱 닉네임 입력 → "앱 등록" → 설정 코드 복사</li>
+    </ul>
+    <p style="margin-top:16px;font-weight:600;">board.html &lt;head&gt; 안에 추가:</p>
+    <div class="code-block">
+&lt;!-- Firebase SDK (CDN 방식 - 설치 없이 사용) --&gt;<br/>
+&lt;<span class="kw">script</span> type=<span class="str">"module"</span>&gt;<br/>
+&nbsp;&nbsp;<span class="kw">import</span> { initializeApp } <span class="kw">from</span> <span class="str">'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js'</span>;<br/>
+&nbsp;&nbsp;<span class="kw">import</span> { getFirestore } <span class="kw">from</span> <span class="str">'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js'</span>;<br/><br/>
+&nbsp;&nbsp;<span class="cm">// ⚠️ 아래 값을 Firebase 콘솔에서 복사한 내용으로 교체하세요!</span><br/>
+&nbsp;&nbsp;<span class="kw">const</span> firebaseConfig = {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;apiKey: <span class="str">"AIzaSy..."</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;authDomain: <span class="str">"lgy-school.firebaseapp.com"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;projectId: <span class="str">"lgy-school-board"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;storageBucket: <span class="str">"lgy-school-board.appspot.com"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;messagingSenderId: <span class="str">"123456789"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;appId: <span class="str">"1:123:web:abc123"</span><br/>
+&nbsp;&nbsp;};<br/><br/>
+&nbsp;&nbsp;<span class="kw">const</span> app = <span class="fn">initializeApp</span>(firebaseConfig);<br/>
+&nbsp;&nbsp;<span class="kw">const</span> db = <span class="fn">getFirestore</span>(app);<br/>
+&lt;/<span class="kw">script</span>&gt;
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-card">
+    <div class="step-num">4</div>
+    <h2>CRUD 기능 코드 작성</h2>
+    <p>게시글 읽기(Read), 쓰기(Create), 삭제(Delete) 기능을 구현합니다.</p>
+
+    <p style="font-weight:600;margin-top:8px;">📖 게시글 불러오기 (Read):</p>
+    <div class="code-block">
+<span class="kw">import</span> { collection, getDocs, orderBy, query } <span class="kw">from</span> <span class="str">'firebase/firestore'</span>;<br/><br/>
+<span class="kw">async function</span> <span class="fn">loadPosts</span>() {<br/>
+&nbsp;&nbsp;<span class="kw">const</span> q = <span class="fn">query</span>(<span class="fn">collection</span>(db, <span class="str">'posts'</span>), <span class="fn">orderBy</span>(<span class="str">'createdAt'</span>, <span class="str">'desc'</span>));<br/>
+&nbsp;&nbsp;<span class="kw">const</span> snapshot = <span class="kw">await</span> <span class="fn">getDocs</span>(q);<br/>
+&nbsp;&nbsp;<span class="kw">const</span> posts = snapshot.docs.<span class="fn">map</span>(doc => ({<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;id: doc.id, ...doc.<span class="fn">data</span>()<br/>
+&nbsp;&nbsp;}));<br/>
+&nbsp;&nbsp;<span class="fn">renderBoard</span>(posts); <span class="cm">// 화면에 표시</span><br/>
+}
+    </div>
+
+    <p style="font-weight:600;margin-top:20px;">✏️ 게시글 작성 (Create):</p>
+    <div class="code-block">
+<span class="kw">import</span> { collection, addDoc, serverTimestamp } <span class="kw">from</span> <span class="str">'firebase/firestore'</span>;<br/><br/>
+<span class="kw">async function</span> <span class="fn">submitPost</span>(title, content, author, category) {<br/>
+&nbsp;&nbsp;<span class="kw">try</span> {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">await</span> <span class="fn">addDoc</span>(<span class="fn">collection</span>(db, <span class="str">'posts'</span>), {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;title, content, author, category,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;createdAt: <span class="fn">serverTimestamp</span>(),<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;views: <span class="bd93f9">0</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;});<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">alert</span>(<span class="str">'게시글이 등록되었습니다!'</span>);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">loadPosts</span>(); <span class="cm">// 목록 새로고침</span><br/>
+&nbsp;&nbsp;} <span class="kw">catch</span> (e) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">console.error</span>(<span class="str">'오류:'</span>, e);<br/>
+&nbsp;&nbsp;}<br/>
+}
+    </div>
+
+    <p style="font-weight:600;margin-top:20px;">🔴 게시글 삭제 (Delete):</p>
+    <div class="code-block">
+<span class="kw">import</span> { doc, deleteDoc } <span class="kw">from</span> <span class="str">'firebase/firestore'</span>;<br/><br/>
+<span class="kw">async function</span> <span class="fn">deletePost</span>(postId) {<br/>
+&nbsp;&nbsp;<span class="kw">if</span> (!<span class="fn">confirm</span>(<span class="str">'정말 삭제하시겠습니까?'</span>)) <span class="kw">return</span>;<br/>
+&nbsp;&nbsp;<span class="kw">await</span> <span class="fn">deleteDoc</span>(<span class="fn">doc</span>(db, <span class="str">'posts'</span>, postId));<br/>
+&nbsp;&nbsp;<span class="fn">loadPosts</span>();<br/>
+}
+    </div>
+
+    <p style="font-weight:600;margin-top:20px;">⚡ 실시간 업데이트 (onSnapshot):</p>
+    <div class="code-block">
+<span class="kw">import</span> { collection, onSnapshot, orderBy, query } <span class="kw">from</span> <span class="str">'firebase/firestore'</span>;<br/><br/>
+<span class="cm">// 실시간으로 새 게시글 자동 반영!</span><br/>
+<span class="kw">const</span> q = <span class="fn">query</span>(<span class="fn">collection</span>(db, <span class="str">'posts'</span>), <span class="fn">orderBy</span>(<span class="str">'createdAt'</span>, <span class="str">'desc'</span>));<br/>
+<span class="fn">onSnapshot</span>(q, (snapshot) => {<br/>
+&nbsp;&nbsp;<span class="kw">const</span> posts = snapshot.docs.<span class="fn">map</span>(doc => ({id: doc.id, ...doc.<span class="fn">data</span>()}));<br/>
+&nbsp;&nbsp;<span class="fn">renderBoard</span>(posts);<br/>
+});
+    </div>
+    <div class="tip-box"><p>💡 <strong>onSnapshot</strong>을 사용하면 다른 사용자가 글을 올릴 때 페이지 새로고침 없이 자동으로 반영됩니다!</p></div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-card">
+    <div class="step-num">5</div>
+    <h2>보안 규칙 설정</h2>
+    <p>Firebase 콘솔 → Firestore → 규칙 탭에서 아래 규칙을 적용하세요.</p>
+    <div class="code-block">
+rules_version = <span class="str">'2'</span>;<br/>
+service cloud.firestore {<br/>
+&nbsp;&nbsp;match /databases/{database}/documents {<br/><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// 게시글: 누구나 읽기 가능, 쓰기는 인증된 사용자만</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;match /posts/{postId} {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allow read: <span class="kw">if true</span>;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allow write: <span class="kw">if</span> request.auth != <span class="kw">null</span>;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br/><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// 댓글: 누구나 읽기, 쓰기 가능 (익명 허용)</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;match /posts/{postId}/comments/{commentId} {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allow read, write: <span class="kw">if true</span>;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;}<br/>
+}
+    </div>
+    <div class="warn-box"><p>⚠️ <strong>주의:</strong> <span class="tag">allow write: if true</span>는 누구나 쓸 수 있어 스팸 위험이 있습니다. 실제 운영 시에는 Firebase Authentication을 추가해 로그인 후에만 글 작성이 가능하도록 설정하세요.</p></div>
+  </div>
+
+  <!-- STEP 6: Authentication (보너스) -->
+  <div class="step-card" style="border-color:#bbf7d0;">
+    <div class="step-num" style="background:#16a34a;">+</div>
+    <h2>🎁 보너스: Firebase Authentication (로그인)</h2>
+    <p>Google 로그인을 추가하면 게시판에 인증 기능을 쉽게 붙일 수 있습니다.</p>
+    <ul class="step-list">
+      <li>Firebase 콘솔 → <strong>빌드 → Authentication</strong> → "시작하기"</li>
+      <li>Sign-in method 탭 → <strong>Google</strong> 활성화</li>
+    </ul>
+    <div class="code-block">
+<span class="kw">import</span> { getAuth, signInWithPopup, GoogleAuthProvider } <span class="kw">from</span> <span class="str">'firebase/auth'</span>;<br/><br/>
+<span class="kw">const</span> auth = <span class="fn">getAuth</span>(app);<br/>
+<span class="kw">const</span> provider = <span class="kw">new</span> <span class="fn">GoogleAuthProvider</span>();<br/><br/>
+<span class="cm">// Google 로그인 버튼 클릭 시</span><br/>
+<span class="kw">async function</span> <span class="fn">login</span>() {<br/>
+&nbsp;&nbsp;<span class="kw">const</span> result = <span class="kw">await</span> <span class="fn">signInWithPopup</span>(auth, provider);<br/>
+&nbsp;&nbsp;<span class="fn">console.log</span>(<span class="str">'로그인 완료:'</span>, result.user.displayName);<br/>
+}
+    </div>
+  </div>
+
+  <!-- 완성 체크리스트 -->
+  <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);border-radius:18px;padding:36px;color:#fff;text-align:center;margin-top:32px;">
+    <div style="font-size:48px;margin-bottom:16px;">🎉</div>
+    <h2 style="font-size:26px;font-weight:700;margin-bottom:12px;letter-spacing:-0.5px;">Firebase 게시판 완성!</h2>
+    <p style="font-size:15px;color:rgba(255,255,255,0.75);line-height:1.8;margin-bottom:24px;">위 5단계를 완료하면 실제 데이터베이스와 연결된<br/>완전한 게시판이 완성됩니다.</p>
+    <a href="board.html" style="display:inline-block;background:#fff;color:#0f172a;padding:12px 28px;border-radius:980px;font-size:15px;font-weight:600;">게시판으로 이동 →</a>
+  </div>
+
+</div>
+
+<footer class="apple-footer">
+  <div class="footer-links-row">
+    <a href="index.html">홈</a>
+    <a href="board.html">게시판</a>
+    <a href="https://firebase.google.com/docs/firestore" target="_blank">Firebase 공식 문서</a>
+  </div>
+  <div class="footer-bottom"><span>© 2024 LGY School.</span></div>
+</footer>
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="js/main.js"></script>
+</body>
+</html>

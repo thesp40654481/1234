@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGY 스쿨 - 미래를 향한 배움의 공간</title>
+  <meta name="description" content="LGY 스쿨의 공식 홈페이지입니다. 학교소개, 학과소개, 포트폴리오, 관련회사, 학교생활 정보를 제공합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header id="main-header" class="header">
+    <div class="header-top">
+      <div class="container">
+        <div class="header-top-inner">
+          <span class="header-date" id="current-date"></span>
+          <div class="header-links">
+            <a href="board.html" id="nav-board-top">게시판</a>
+            <a href="firebase-guide.html" id="nav-guide-top">Firebase 가이드</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-inner">
+          <a href="index.html" class="logo" id="nav-logo">
+            <div class="logo-icon">L</div>
+            <div class="logo-text">
+              <span class="logo-main">LGY SCHOOL</span>
+              <span class="logo-sub">미래를 향한 배움의 공간</span>
+            </div>
+          </a>
+          <button class="hamburger" id="hamburger-btn" aria-label="메뉴 열기">
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav-menu" id="nav-menu">
+            <li class="nav-item dropdown">
+              <a href="school-intro.html" class="nav-link" id="nav-school">학교소개</a>
+              <div class="dropdown-menu">
+                <a href="school-intro.html#history" id="nav-school-history">연혁</a>
+                <a href="school-intro.html#vision" id="nav-school-vision">비전 & 미션</a>
+                <a href="school-intro.html#facility" id="nav-school-facility">시설안내</a>
+              </div>
+            </li>
+            <li class="nav-item dropdown">
+              <a href="department.html" class="nav-link" id="nav-dept">학과소개</a>
+              <div class="dropdown-menu">
+                <a href="department.html#it" id="nav-dept-it">IT학과</a>
+                <a href="department.html#design" id="nav-dept-design">디자인학과</a>
+                <a href="department.html#business" id="nav-dept-business">경영학과</a>
+              </div>
+            </li>
+            <li class="nav-item dropdown">
+              <a href="portfolio.html" class="nav-link" id="nav-portfolio">나의 포트폴리오</a>
+              <div class="dropdown-menu">
+                <a href="portfolio.html#projects" id="nav-portfolio-projects">프로젝트</a>
+                <a href="portfolio.html#skills" id="nav-portfolio-skills">스킬</a>
+                <a href="portfolio.html#contact" id="nav-portfolio-contact">연락처</a>
+              </div>
+            </li>
+            <li class="nav-item dropdown">
+              <a href="companies.html" class="nav-link" id="nav-companies">관련회사</a>
+              <div class="dropdown-menu">
+                <a href="companies.html#partners" id="nav-companies-partners">협력사</a>
+                <a href="companies.html#internship" id="nav-companies-internship">인턴십</a>
+              </div>
+            </li>
+            <li class="nav-item dropdown">
+              <a href="school-life.html" class="nav-link" id="nav-life">학교생활</a>
+              <div class="dropdown-menu">
+                <a href="school-life.html#events" id="nav-life-events">행사 & 활동</a>
+                <a href="school-life.html#gallery" id="nav-life-gallery">갤러리</a>
+                <a href="board.html" id="nav-life-board">게시판</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 히어로 섹션 -->
+  <section class="hero" id="hero">
+    <div class="hero-slider" id="hero-slider">
+      <div class="hero-slide active" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
+        <div class="hero-content">
+          <span class="hero-badge">2024 대한민국 최우수 학교</span>
+          <h1 class="hero-title">미래를 여는<br/><span class="gradient-text">LGY 스쿨</span></h1>
+          <p class="hero-desc">혁신적인 교육과 첨단 시설로 미래 인재를 양성합니다.<br/>당신의 꿈을 현실로 만들어 드립니다.</p>
+          <div class="hero-buttons">
+            <a href="school-intro.html" class="btn btn-primary" id="hero-btn-intro">학교 알아보기</a>
+            <a href="portfolio.html" class="btn btn-outline" id="hero-btn-portfolio">포트폴리오 보기</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number" data-target="98">0</span><span class="stat-unit">%</span>
+            <span class="stat-label">취업률</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="1500">0</span><span class="stat-unit">+</span>
+            <span class="stat-label">재학생</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="50">0</span><span class="stat-unit">+</span>
+            <span class="stat-label">협력기업</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="20">0</span><span class="stat-unit">년</span>
+            <span class="stat-label">설립연혁</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-arrow"></div>
+      <span>스크롤하세요</span>
+    </div>
+    <!-- 파티클 배경 -->
+    <canvas id="particles-canvas"></canvas>
+  </section>
+
+  <!-- 공지사항 & 빠른 링크 -->
+  <section class="quick-section">
+    <div class="container">
+      <div class="quick-grid">
+        <div class="notice-box">
+          <div class="box-header">
+            <h2 class="box-title">공지사항</h2>
+            <a href="board.html" class="more-link" id="notice-more">더보기 →</a>
+          </div>
+          <ul class="notice-list" id="notice-list">
+            <li class="notice-item">
+              <span class="notice-badge new">NEW</span>
+              <a href="board.html" class="notice-title">2024학년도 2학기 수강신청 안내</a>
+              <span class="notice-date">2024.08.20</span>
+            </li>
+            <li class="notice-item">
+              <span class="notice-badge">공지</span>
+              <a href="board.html" class="notice-title">여름방학 도서관 운영시간 변경 안내</a>
+              <span class="notice-date">2024.08.15</span>
+            </li>
+            <li class="notice-item">
+              <span class="notice-badge">공지</span>
+              <a href="board.html" class="notice-title">2024 산학협력 취업 박람회 개최 안내</a>
+              <span class="notice-date">2024.08.10</span>
+            </li>
+            <li class="notice-item">
+              <span class="notice-badge">행사</span>
+              <a href="board.html" class="notice-title">제20회 학생 작품 전시회 개최</a>
+              <span class="notice-date">2024.08.05</span>
+            </li>
+            <li class="notice-item">
+              <span class="notice-badge">학사</span>
+              <a href="board.html" class="notice-title">성적 이의신청 기간 안내</a>
+              <span class="notice-date">2024.07.30</span>
+            </li>
+          </ul>
+        </div>
+        <div class="quick-links-box">
+          <h2 class="box-title">바로가기</h2>
+          <div class="quick-links-grid">
+            <a href="school-intro.html" class="quick-link-item" id="quick-school">
+              <div class="quick-icon">🏫</div>
+              <span>학교소개</span>
+            </a>
+            <a href="department.html" class="quick-link-item" id="quick-dept">
+              <div class="quick-icon">📚</div>
+              <span>학과소개</span>
+            </a>
+            <a href="portfolio.html" class="quick-link-item" id="quick-portfolio">
+              <div class="quick-icon">💼</div>
+              <span>포트폴리오</span>
+            </a>
+            <a href="companies.html" class="quick-link-item" id="quick-companies">
+              <div class="quick-icon">🏢</div>
+              <span>관련회사</span>
+            </a>
+            <a href="school-life.html" class="quick-link-item" id="quick-life">
+              <div class="quick-icon">🎓</div>
+              <span>학교생활</span>
+            </a>
+            <a href="board.html" class="quick-link-item" id="quick-board">
+              <div class="quick-icon">📋</div>
+              <span>게시판</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 학과 소개 섹션 -->
+  <section class="dept-section section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">학과안내</span>
+        <h2 class="section-title">우리 학교의 <span class="gradient-text">학과를</span> 소개합니다</h2>
+        <p class="section-desc">미래 지향적 커리큘럼과 실무 중심 교육으로 전문 인재를 육성합니다</p>
+      </div>
+      <div class="dept-cards">
+        <a href="department.html#it" class="dept-card" id="dept-card-it">
+          <div class="dept-card-bg" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
+          <div class="dept-card-icon">💻</div>
+          <h3 class="dept-card-title">IT학과</h3>
+          <p class="dept-card-desc">웹개발, AI, 빅데이터, 사이버보안 등 미래 IT 기술을 배웁니다</p>
+          <div class="dept-card-tags">
+            <span>웹개발</span><span>AI</span><span>빅데이터</span>
+          </div>
+          <div class="dept-card-arrow">→</div>
+        </a>
+        <a href="department.html#design" class="dept-card" id="dept-card-design">
+          <div class="dept-card-bg" style="background: linear-gradient(135deg, #f093fb, #f5576c);"></div>
+          <div class="dept-card-icon">🎨</div>
+          <h3 class="dept-card-title">디자인학과</h3>
+          <p class="dept-card-desc">UI/UX, 그래픽, 영상 디자인으로 창의적 감각을 키웁니다</p>
+          <div class="dept-card-tags">
+            <span>UI/UX</span><span>그래픽</span><span>영상</span>
+          </div>
+          <div class="dept-card-arrow">→</div>
+        </a>
+        <a href="department.html#business" class="dept-card" id="dept-card-business">
+          <div class="dept-card-bg" style="background: linear-gradient(135deg, #4facfe, #00f2fe);"></div>
+          <div class="dept-card-icon">📊</div>
+          <h3 class="dept-card-title">경영학과</h3>
+          <p class="dept-card-desc">글로벌 비즈니스와 마케팅 전략으로 경영 전문가를 양성합니다</p>
+          <div class="dept-card-tags">
+            <span>경영</span><span>마케팅</span><span>글로벌</span>
+          </div>
+          <div class="dept-card-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 포트폴리오 프리뷰 -->
+  <section class="portfolio-preview section-padding dark-section">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-badge">포트폴리오</span>
+        <h2 class="section-title">학생들의 <span class="gradient-text">작품</span>을 만나보세요</h2>
+        <p class="section-desc">우리 학교 학생들의 뛰어난 프로젝트와 작품들입니다</p>
+      </div>
+      <div class="portfolio-grid" id="portfolio-grid">
+        <div class="portfolio-item" id="pf-item-1">
+          <div class="pf-img" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="pf-overlay">
+              <h4>쇼핑몰 앱 개발</h4>
+              <p>React Native · Firebase</p>
+              <a href="portfolio.html" class="pf-link">자세히 보기</a>
+            </div>
+            <span class="pf-icon">📱</span>
+          </div>
+        </div>
+        <div class="portfolio-item tall" id="pf-item-2">
+          <div class="pf-img" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="pf-overlay">
+              <h4>브랜드 아이덴티티</h4>
+              <p>Illustrator · Photoshop</p>
+              <a href="portfolio.html" class="pf-link">자세히 보기</a>
+            </div>
+            <span class="pf-icon">🎨</span>
+          </div>
+        </div>
+        <div class="portfolio-item" id="pf-item-3">
+          <div class="pf-img" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <div class="pf-overlay">
+              <h4>AI 챗봇 서비스</h4>
+              <p>Python · TensorFlow</p>
+              <a href="portfolio.html" class="pf-link">자세히 보기</a>
+            </div>
+            <span class="pf-icon">🤖</span>
+          </div>
+        </div>
+        <div class="portfolio-item wide" id="pf-item-4">
+          <div class="pf-img" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+            <div class="pf-overlay">
+              <h4>스마트 캠퍼스 시스템</h4>
+              <p>IoT · React · Node.js</p>
+              <a href="portfolio.html" class="pf-link">자세히 보기</a>
+            </div>
+            <span class="pf-icon">🏫</span>
+          </div>
+        </div>
+        <div class="portfolio-item" id="pf-item-5">
+          <div class="pf-img" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+            <div class="pf-overlay">
+              <h4>마케팅 대시보드</h4>
+              <p>Vue.js · Chart.js</p>
+              <a href="portfolio.html" class="pf-link">자세히 보기</a>
+            </div>
+            <span class="pf-icon">📊</span>
+          </div>
+        </div>
+      </div>
+      <div class="section-more">
+        <a href="portfolio.html" class="btn btn-primary" id="portfolio-more-btn">전체 포트폴리오 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 협력회사 섹션 -->
+  <section class="companies-section section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">협력기업</span>
+        <h2 class="section-title">취업 연계 <span class="gradient-text">파트너사</span></h2>
+        <p class="section-desc">50개 이상의 기업과 협력하여 최고의 취업 기회를 제공합니다</p>
+      </div>
+      <div class="companies-ticker">
+        <div class="ticker-track" id="ticker-track">
+          <div class="company-logo-item">🏢 삼성전자</div>
+          <div class="company-logo-item">💻 LG CNS</div>
+          <div class="company-logo-item">🌐 카카오</div>
+          <div class="company-logo-item">🔍 네이버</div>
+          <div class="company-logo-item">📦 쿠팡</div>
+          <div class="company-logo-item">🚗 현대모비스</div>
+          <div class="company-logo-item">✈️ 대한항공</div>
+          <div class="company-logo-item">🏦 KB국민은행</div>
+          <div class="company-logo-item">📡 SK텔레콤</div>
+          <div class="company-logo-item">🎮 넥슨</div>
+          <div class="company-logo-item">🏢 삼성전자</div>
+          <div class="company-logo-item">💻 LG CNS</div>
+          <div class="company-logo-item">🌐 카카오</div>
+          <div class="company-logo-item">🔍 네이버</div>
+          <div class="company-logo-item">📦 쿠팡</div>
+          <div class="company-logo-item">🚗 현대모비스</div>
+          <div class="company-logo-item">✈️ 대한항공</div>
+          <div class="company-logo-item">🏦 KB국민은행</div>
+          <div class="company-logo-item">📡 SK텔레콤</div>
+          <div class="company-logo-item">🎮 넥슨</div>
+        </div>
+      </div>
+      <div class="section-more">
+        <a href="companies.html" class="btn btn-secondary" id="companies-more-btn">협력회사 전체보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 학교생활 갤러리 -->
+  <section class="life-section section-padding dark-section">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-badge">학교생활</span>
+        <h2 class="section-title">활기찬 <span class="gradient-text">캠퍼스 라이프</span></h2>
+        <p class="section-desc">다양한 활동과 행사로 가득한 학교생활을 경험하세요</p>
+      </div>
+      <div class="life-grid">
+        <div class="life-item large" id="life-item-1">
+          <div class="life-img" style="background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);">
+            <span class="life-emoji">🎭</span>
+            <div class="life-info">
+              <h4>학교 축제</h4>
+              <p>매년 봄 열리는 대규모 학교 축제</p>
+            </div>
+          </div>
+        </div>
+        <div class="life-item" id="life-item-2">
+          <div class="life-img" style="background: linear-gradient(135deg, #533483, #e94560);">
+            <span class="life-emoji">⚽</span>
+            <div class="life-info">
+              <h4>스포츠 대회</h4>
+              <p>학과간 체육 대회</p>
+            </div>
+          </div>
+        </div>
+        <div class="life-item" id="life-item-3">
+          <div class="life-img" style="background: linear-gradient(135deg, #0d7377, #14a085);">
+            <span class="life-emoji">💡</span>
+            <div class="life-info">
+              <h4>해커톤</h4>
+              <p>24시간 창의 개발 대회</p>
+            </div>
+          </div>
+        </div>
+        <div class="life-item" id="life-item-4">
+          <div class="life-img" style="background: linear-gradient(135deg, #c94b4b, #4b134f);">
+            <span class="life-emoji">🌏</span>
+            <div class="life-info">
+              <h4>해외 연수</h4>
+              <p>글로벌 역량 개발 프로그램</p>
+            </div>
+          </div>
+        </div>
+        <div class="life-item" id="life-item-5">
+          <div class="life-img" style="background: linear-gradient(135deg, #3a6073, #16222a);">
+            <span class="life-emoji">🎓</span>
+            <div class="life-info">
+              <h4>졸업식</h4>
+              <p>새로운 출발을 응원합니다</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-more">
+        <a href="school-life.html" class="btn btn-primary" id="life-more-btn">학교생활 더보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <div class="logo-icon small">L</div>
+              <span>LGY SCHOOL</span>
+            </div>
+            <p class="footer-desc">미래를 향한 배움의 공간<br/>LGY 스쿨에 오신 것을 환영합니다</p>
+            <div class="footer-social">
+              <a href="#" class="social-link" id="social-youtube">▶</a>
+              <a href="#" class="social-link" id="social-instagram">📷</a>
+              <a href="#" class="social-link" id="social-blog">✏️</a>
+              <a href="#" class="social-link" id="social-kakao">💬</a>
+            </div>
+          </div>
+          <div class="footer-links-group">
+            <h4>학교안내</h4>
+            <ul>
+              <li><a href="school-intro.html" id="footer-school-intro">학교소개</a></li>
+              <li><a href="school-intro.html#history" id="footer-school-history">연혁</a></li>
+              <li><a href="school-intro.html#facility" id="footer-school-facility">시설안내</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-group">
+            <h4>학과 & 교육</h4>
+            <ul>
+              <li><a href="department.html" id="footer-dept">학과소개</a></li>
+              <li><a href="portfolio.html" id="footer-portfolio">포트폴리오</a></li>
+              <li><a href="companies.html" id="footer-companies">관련회사</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-group">
+            <h4>커뮤니티</h4>
+            <ul>
+              <li><a href="school-life.html" id="footer-life">학교생활</a></li>
+              <li><a href="board.html" id="footer-board">게시판</a></li>
+              <li><a href="firebase-guide.html" id="footer-guide">Firebase 가이드</a></li>
+            </ul>
+          </div>
+          <div class="footer-contact">
+            <h4>연락처</h4>
+            <p>📍 서울특별시 강남구 학교로 123</p>
+            <p>📞 02-1234-5678</p>
+            <p>📧 info@lgyschool.ac.kr</p>
+            <p>🕒 평일 09:00 ~ 18:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2024 LGY School. All Rights Reserved. | 개인정보처리방침 | 이용약관</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 상단으로 이동 버튼 -->
+  <button class="scroll-top-btn" id="scroll-top-btn" aria-label="상단으로 이동">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

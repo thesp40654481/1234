@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>게시판 - LGY 스쿨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .board-wrap{padding:40px 0;}
+    .board-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
+    .board-tabs{display:flex;gap:8px;}
+    .board-tab{padding:8px 20px;border-radius:50px;border:2px solid var(--border);font-weight:600;font-size:14px;cursor:pointer;background:#fff;transition:var(--transition);}
+    .board-tab.active{background:linear-gradient(135deg,#1a3a6b,#2563eb);color:#fff;border-color:transparent;}
+    .board-search{display:flex;gap:8px;}
+    .board-search input{padding:8px 16px;border:1px solid var(--border);border-radius:50px;font-size:14px;font-family:inherit;outline:none;}
+    .board-search input:focus{border-color:var(--primary-light);}
+    .board-search button{padding:8px 20px;background:var(--primary);color:#fff;border:none;border-radius:50px;font-size:14px;cursor:pointer;font-family:inherit;}
+    .board-container{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden;}
+    .board-table{width:100%;border-collapse:collapse;}
+    .board-table th{background:var(--primary);color:#fff;padding:14px 20px;text-align:left;font-size:14px;font-weight:600;}
+    .board-table td{padding:14px 20px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:middle;}
+    .board-table tr:last-child td{border-bottom:none;}
+    .board-table tr:hover td{background:rgba(37,99,235,0.03);}
+    .post-num{color:var(--text-light);font-size:13px;}
+    .post-title-cell a{color:var(--text);font-weight:500;transition:var(--transition);}
+    .post-title-cell a:hover{color:var(--primary-light);}
+    .post-title-cell .new-icon{display:inline-block;font-size:10px;font-weight:700;color:#ef4444;border:1px solid #ef4444;border-radius:3px;padding:1px 4px;margin-left:6px;}
+    .post-author,.post-date,.post-views{color:var(--text-light);font-size:13px;}
+    .pagination{display:flex;justify-content:center;gap:6px;margin-top:24px;}
+    .page-btn{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;background:#fff;transition:var(--transition);}
+    .page-btn.active,.page-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+    .write-btn{padding:10px 24px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:var(--transition);}
+    .write-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(102,126,234,0.4);}
+    /* 모달 */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:var(--transition);}
+    .modal-overlay.open{opacity:1;visibility:visible;}
+    .modal{background:#fff;border-radius:var(--radius);width:90%;max-width:680px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);transform:translateY(20px);transition:var(--transition);}
+    .modal-overlay.open .modal{transform:translateY(0);}
+    .modal-header{padding:28px 32px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+    .modal-header h3{font-size:20px;font-weight:800;}
+    .modal-close{background:none;border:none;font-size:24px;cursor:pointer;color:var(--text-light);}
+    .modal-body{padding:28px 32px;}
+    .modal-footer{padding:20px 32px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:12px;}
+    .btn-cancel{padding:10px 24px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;}
+    /* 게시글 상세 */
+    .post-detail{padding:28px 32px;}
+    .post-detail-title{font-size:24px;font-weight:800;margin-bottom:16px;}
+    .post-meta-bar{display:flex;gap:20px;color:var(--text-light);font-size:14px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:32px;}
+    .post-content{font-size:15px;line-height:1.9;min-height:200px;}
+    .comments-section{margin-top:40px;}
+    .comments-title{font-size:18px;font-weight:800;margin-bottom:20px;}
+    .comment-item{padding:16px;background:var(--bg);border-radius:12px;margin-bottom:12px;}
+    .comment-author{font-size:14px;font-weight:700;margin-bottom:6px;}
+    .comment-text{font-size:14px;color:var(--text);line-height:1.6;}
+    .comment-date{font-size:12px;color:var(--text-light);margin-top:6px;}
+    .comment-input-wrap{display:flex;gap:12px;margin-top:16px;}
+    .comment-input-wrap textarea{flex:1;padding:12px 16px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;resize:none;height:80px;}
+    .comment-input-wrap textarea:focus{outline:none;border-color:var(--primary-light);}
+    .comment-submit{padding:10px 20px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;align-self:flex-end;}
+    .firebase-notice{background:linear-gradient(135deg,rgba(255,140,0,0.1),rgba(255,100,0,0.1));border:1px solid rgba(255,140,0,0.3);border-radius:12px;padding:20px 24px;margin-bottom:32px;display:flex;gap:16px;align-items:start;}
+    .firebase-notice .icon{font-size:28px;flex-shrink:0;}
+    .firebase-notice h4{font-weight:700;margin-bottom:6px;color:#d97706;}
+    .firebase-notice p{font-size:14px;color:var(--text);line-height:1.7;}
+    .firebase-notice a{color:var(--primary-light);font-weight:600;}
+  </style>
+</head>
+<body>
+<header id="main-header" class="header">
+  <nav class="navbar"><div class="container"><div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">L</div><div class="logo-text"><span class="logo-main">LGY SCHOOL</span><span class="logo-sub">미래를 향한 배움의 공간</span></div></a>
+    <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="nav-menu">
+      <li class="nav-item"><a href="school-intro.html" class="nav-link">학교소개</a></li>
+      <li class="nav-item"><a href="department.html" class="nav-link">학과소개</a></li>
+      <li class="nav-item"><a href="portfolio.html" class="nav-link">나의 포트폴리오</a></li>
+      <li class="nav-item"><a href="companies.html" class="nav-link">관련회사</a></li>
+      <li class="nav-item"><a href="school-life.html" class="nav-link">학교생활</a></li>
+      <li class="nav-item"><a href="board.html" class="nav-link" style="color:var(--primary-light)">게시판</a></li>
+    </ul>
+  </div></div></nav>
+</header>
+
+<section class="page-hero" style="background:linear-gradient(135deg,#1a3a6b,#2563eb);min-height:220px;margin-top:72px;">
+  <div class="page-hero-content">
+    <span class="page-hero-badge">BOARD</span>
+    <h1 style="font-size:36px;">게시판</h1>
+    <p style="font-size:15px;">LGY 스쿨 커뮤니티 공간</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="board-wrap">
+    <!-- Firebase 안내 -->
+    <div class="firebase-notice">
+      <div class="icon">🔥</div>
+      <div>
+        <h4>Firebase 연동 안내</h4>
+        <p>이 게시판은 현재 <strong>로컬 데모 모드</strong>로 동작합니다. Firebase를 연동하면 실시간 데이터베이스와 연결되어 실제 게시글 저장/조회가 가능합니다.<br/>
+        👉 <a href="firebase-guide.html">Firebase 연동 가이드 보기</a>로 이동하여 단계별 설정 방법을 확인하세요.</p>
+      </div>
+    </div>
+
+    <div class="board-toolbar">
+      <div class="board-tabs">
+        <button class="board-tab active" onclick="filterBoard(this,'all')" id="tab-all">전체</button>
+        <button class="board-tab" onclick="filterBoard(this,'notice')" id="tab-notice">공지사항</button>
+        <button class="board-tab" onclick="filterBoard(this,'free')" id="tab-free">자유게시판</button>
+        <button class="board-tab" onclick="filterBoard(this,'qa')" id="tab-qa">Q&A</button>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <div class="board-search">
+          <input type="text" id="search-input" placeholder="검색어를 입력하세요"/>
+          <button onclick="searchPosts()">검색</button>
+        </div>
+        <button class="write-btn" onclick="openWriteModal()" id="write-post-btn">✏️ 글쓰기</button>
+      </div>
+    </div>
+
+    <div class="board-container">
+      <table class="board-table">
+        <thead>
+          <tr><th style="width:60px;">번호</th><th style="width:90px;">분류</th><th>제목</th><th style="width:100px;">작성자</th><th style="width:110px;">날짜</th><th style="width:70px;">조회</th></tr>
+        </thead>
+        <tbody id="board-tbody">
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" id="pagination">
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">4</button>
+      <button class="page-btn">5</button>
+      <button class="page-btn">→</button>
+    </div>
+  </div>
+</div>
+
+<!-- 글쓰기 모달 -->
+<div class="modal-overlay" id="write-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ 새 글 작성</h3>
+      <button class="modal-close" onclick="closeWriteModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">분류</label>
+        <select class="form-control" id="post-category">
+          <option value="free">자유게시판</option>
+          <option value="qa">Q&A</option>
+          <option value="notice">공지사항</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">제목</label>
+        <input type="text" class="form-control" id="post-title" placeholder="제목을 입력하세요"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">작성자</label>
+        <input type="text" class="form-control" id="post-author-input" placeholder="이름 또는 닉네임"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">내용</label>
+        <textarea class="form-control" id="post-content" placeholder="내용을 입력하세요..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeWriteModal()">취소</button>
+      <button class="write-btn" onclick="submitPost()">등록하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 게시글 상세 모달 -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal" style="max-width:800px;">
+    <div class="modal-header">
+      <h3 id="detail-modal-title">게시글</h3>
+      <button class="modal-close" onclick="closeDetailModal()">✕</button>
+    </div>
+    <div class="post-detail" id="post-detail-content"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom"><div class="container"><p>© 2024 LGY School. All Rights Reserved. | <a href="index.html">홈으로</a></p></div></div>
+</footer>
+<button class="scroll-top-btn" id="scroll-top-btn">↑</button>
+<script src="js/main.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>

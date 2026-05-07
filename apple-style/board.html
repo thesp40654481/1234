@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Field Memo | Nam Hyung-ju</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .board-section { padding: 120px 22px; max-width: 1024px; margin: 0 auto; }
+    .board-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+    .board-header h2 { font-size: 32px; font-weight: 600; }
+    
+    .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; }
+    .filter-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border); background: #fff; font-size: 13px; cursor: pointer; transition: all 0.3s; }
+    .filter-btn.active { background: var(--black); color: #fff; border-color: var(--black); }
+
+    .board-card { background: #fff; border-radius: 24px; border: 1px solid var(--border); overflow: hidden; }
+    .board-list { width: 100%; border-collapse: collapse; }
+    .board-list th { text-align: left; padding: 15px 24px; font-size: 12px; font-weight: 600; color: var(--gray); border-bottom: 1px solid var(--border); background: var(--light-gray); }
+    .board-list td { padding: 20px 24px; border-bottom: 1px solid var(--border); font-size: 15px; }
+    .board-list tr:last-child td { border-bottom: none; }
+    .board-list tr:hover td { background: var(--light-gray); }
+
+    .post-tag { font-size: 11px; padding: 4px 10px; border-radius: 12px; font-weight: 600; margin-right: 10px; }
+    .tag-memo { background: #fef3c7; color: #92400e; }
+    .tag-tech { background: #dcfce7; color: #166534; }
+    .tag-q { background: #dbeafe; color: #1e40af; }
+
+    @media (max-width: 600px) {
+      .board-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .board-header h2 { font-size: 24px; }
+      .board-list th:nth-child(4), .board-list td:nth-child(4) { display: none; }
+      .board-list td { padding: 15px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="apple-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Nam Hyung-ju</a>
+    <div class="nav-links">
+      <a href="index.html#identity" class="nav-link">Identity</a>
+      <a href="index.html#experience" class="nav-link">Experience</a>
+      <a href="index.html#skills" class="nav-link">Skills</a>
+      <a href="index.html#academic" class="nav-link">Profile</a>
+      <a href="index.html#vision" class="nav-link">Vision</a>
+      <a href="board.html" class="nav-link active">Board</a>
+    </div>
+    <div class="nav-icons"><span class="nav-icon">🔍</span></div>
+  </div>
+</nav>
+
+<section class="board-section">
+  <div class="board-header">
+    <div>
+      <p class="hero-eyebrow" style="color: var(--gray);">COMMUNITY & LOG</p>
+      <h2>Field Memo.</h2>
+    </div>
+    <button class="btn-apple btn-apple-blue" style="font-size: 14px;" onclick="toggleModal(true)">메모 남기기</button>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active">전체</button>
+    <button class="filter-btn">기술 공유</button>
+    <button class="filter-btn">일상 메모</button>
+    <button class="filter-btn">Q&A</button>
+  </div>
+
+  <div class="board-card">
+    <table class="board-list">
+      <thead>
+        <tr>
+          <th style="width: 80px;">구분</th>
+          <th>제목</th>
+          <th style="width: 120px;">작성자</th>
+          <th style="width: 100px;">날짜</th>
+        </tr>
+      </thead>
+      <tbody id="board-tbody">
+        <tr>
+          <td><span class="post-tag tag-tech">기술</span></td>
+          <td><a href="#" style="font-weight: 500;">PLC 시퀀스 제어 시 타이머 설정 팁</a></td>
+          <td>남형주</td>
+          <td>2024.08.20</td>
+        </tr>
+        <tr>
+          <td><span class="post-tag tag-memo">메모</span></td>
+          <td><a href="#">현장에서 가장 중요한 것은 '안전'과 '확신'</a></td>
+          <td>남형주</td>
+          <td>2024.08.19</td>
+        </tr>
+        <tr>
+          <td><span class="post-tag tag-q">Q&A</span></td>
+          <td><a href="#">AMK 면접 준비하시는 분들 계신가요?</a></td>
+          <td>엔지니어망</td>
+          <td>2024.08.18</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Write Modal -->
+<div class="modal-overlay" id="write-modal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="toggleModal(false)">&times;</span>
+    <h2 style="font-size: 24px; font-weight: 600; margin-bottom: 30px;">메모 작성</h2>
+    <form onsubmit="event.preventDefault(); alert('로컬 데모 모드입니다.'); toggleModal(false);">
+      <div class="form-group">
+        <label>분류</label>
+        <select class="form-input">
+          <option>일상 메모</option>
+          <option>기술 공유</option>
+          <option>Q&A</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>제목</label>
+        <input type="text" class="form-input" placeholder="제목을 입력하세요" required>
+      </div>
+      <div class="form-group">
+        <label>내용</label>
+        <textarea class="form-input" placeholder="남형주에게 전할 메시지나 메모를 입력하세요" required></textarea>
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 30px;">
+        <button type="button" class="btn-apple" style="background: var(--light-gray); font-size: 14px;" onclick="toggleModal(false)">취소</button>
+        <button type="submit" class="btn-apple btn-apple-blue" style="font-size: 14px;">등록하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="apple-footer">
+  <div class="footer-inner">
+    <div class="footer-bottom">
+      <span>Copyright © 2024 Nam Hyung-ju. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleModal(show) {
+    document.getElementById('write-modal').classList.toggle('active', show);
+    document.body.style.overflow = show ? 'hidden' : '';
+  }
+</script>
+</body>
+</html>

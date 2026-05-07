@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>학교생활 - LGY 스쿨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .events-list{display:flex;flex-direction:column;gap:24px;}
+    .event-item{display:grid;grid-template-columns:100px 1fr;gap:24px;align-items:start;padding:28px;background:#fff;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);transition:var(--transition);}
+    .event-item:hover{border-color:var(--primary-light);transform:translateX(4px);}
+    .event-date-box{text-align:center;padding:16px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:12px;color:#fff;}
+    .event-month{font-size:12px;font-weight:700;opacity:0.85;}
+    .event-day{font-size:32px;font-weight:900;font-family:'Montserrat',sans-serif;}
+    .event-info h3{font-size:18px;font-weight:800;margin-bottom:6px;}
+    .event-info p{font-size:14px;color:var(--text-light);line-height:1.6;margin-bottom:12px;}
+    .event-meta{display:flex;gap:16px;flex-wrap:wrap;}
+    .event-meta span{font-size:13px;color:var(--text-light);display:flex;align-items:center;gap:4px;}
+    .gallery-masonry{columns:3;column-gap:16px;}
+    .gallery-item{break-inside:avoid;margin-bottom:16px;border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;}
+    .gallery-item-inner{width:100%;border-radius:var(--radius);overflow:hidden;transition:var(--transition);position:relative;}
+    .gallery-item-inner:hover{transform:scale(1.02);}
+    .gallery-img{width:100%;display:flex;align-items:center;justify-content:center;font-size:64px;}
+    .gallery-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:var(--transition);}
+    .gallery-item-inner:hover .gallery-overlay{opacity:1;}
+    .gallery-overlay span{color:#fff;font-size:14px;font-weight:600;}
+    .club-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+    .club-card{background:#fff;border-radius:var(--radius);padding:24px;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow);transition:var(--transition);}
+    .club-card:hover{transform:translateY(-6px);border-color:var(--primary-light);}
+    .club-icon{font-size:40px;margin-bottom:12px;}
+    .club-name{font-size:16px;font-weight:800;margin-bottom:6px;}
+    .club-members{font-size:13px;color:var(--text-light);}
+  </style>
+</head>
+<body>
+<header id="main-header" class="header">
+  <nav class="navbar"><div class="container"><div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">L</div><div class="logo-text"><span class="logo-main">LGY SCHOOL</span><span class="logo-sub">미래를 향한 배움의 공간</span></div></a>
+    <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="nav-menu">
+      <li class="nav-item"><a href="school-intro.html" class="nav-link">학교소개</a></li>
+      <li class="nav-item"><a href="department.html" class="nav-link">학과소개</a></li>
+      <li class="nav-item"><a href="portfolio.html" class="nav-link">나의 포트폴리오</a></li>
+      <li class="nav-item"><a href="companies.html" class="nav-link">관련회사</a></li>
+      <li class="nav-item"><a href="school-life.html" class="nav-link" style="color:var(--primary-light)">학교생활</a></li>
+      <li class="nav-item"><a href="board.html" class="nav-link">게시판</a></li>
+    </ul>
+  </div></div></nav>
+</header>
+
+<section class="page-hero" style="background:linear-gradient(135deg,#e96c6c,#ff9a9e,#fecfef);">
+  <div class="page-hero-content">
+    <span class="page-hero-badge">SCHOOL LIFE</span>
+    <h1>학교생활</h1>
+    <p>다양한 활동과 행사로 가득한 LGY 스쿨의 캠퍼스 라이프</p>
+  </div>
+</section>
+
+<!-- 행사 & 활동 -->
+<section id="events" class="section-padding">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">행사 & 활동</span>
+      <h2 class="section-title">2024년 <span class="gradient-text">주요 행사</span></h2>
+    </div>
+    <div class="events-list">
+      <div class="event-item">
+        <div class="event-date-box"><div class="event-month">MAR</div><div class="event-day">02</div></div>
+        <div class="event-info">
+          <h3>🌸 2024학년도 입학식</h3>
+          <p>새로운 LGY 스쿨 가족들의 입학을 축하합니다. 300명의 신입생이 새로운 시작을 함께했습니다.</p>
+          <div class="event-meta"><span>📍 대강당</span><span>👥 참가인원 500명</span><span>⏰ 10:00 AM</span></div>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date-box" style="background:linear-gradient(135deg,#f093fb,#f5576c)"><div class="event-month">MAY</div><div class="event-day">15</div></div>
+        <div class="event-info">
+          <h3>🎭 봄 대축제 "LGY Festival"</h3>
+          <p>학과별 공연, 먹거리 장터, 스포츠 경기 등 다채로운 프로그램으로 진행된 연례 축제.</p>
+          <div class="event-meta"><span>📍 운동장 & 캠퍼스 전체</span><span>👥 참가인원 1,500명</span><span>⏰ 2일간</span></div>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date-box" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"><div class="event-month">JUL</div><div class="event-day">20</div></div>
+        <div class="event-info">
+          <h3>💡 2024 LGY 해커톤</h3>
+          <p>24시간 동안 팀을 이루어 아이디어를 현실로 만드는 창의적 개발 대회. 총 상금 500만원.</p>
+          <div class="event-meta"><span>📍 AI 실습실</span><span>👥 100팀 참가</span><span>⏰ 24시간</span></div>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date-box" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"><div class="event-month">SEP</div><div class="event-day">10</div></div>
+        <div class="event-info">
+          <h3>🏃 학과별 체육 대회</h3>
+          <p>IT vs 디자인 vs 경영! 학과 명예를 걸고 펼쳐지는 연간 최대 스포츠 이벤트.</p>
+          <div class="event-meta"><span>📍 체육관 & 운동장</span><span>👥 전교생 참가</span><span>⏰ 09:00 AM</span></div>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date-box" style="background:linear-gradient(135deg,#fa709a,#fee140)"><div class="event-month">NOV</div><div class="event-day">25</div></div>
+        <div class="event-info">
+          <h3>🎨 제20회 학생 작품 전시회</h3>
+          <p>재학생들의 1년간 노력의 결실을 선보이는 연례 작품 전시회. 포트폴리오 공개 및 기업 연계.</p>
+          <div class="event-meta"><span>📍 전시관</span><span>👥 200개 작품 출품</span><span>⏰ 3일간 운영</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 동아리 -->
+<section class="section-padding" style="background:var(--bg);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">동아리</span>
+      <h2 class="section-title">다양한 <span class="gradient-text">동아리 활동</span></h2>
+    </div>
+    <div class="club-grid">
+      <div class="club-card"><div class="club-icon">💻</div><h3 class="club-name">코딩 클럽</h3><p class="club-members">👥 45명</p><p style="font-size:13px;color:var(--text-light);margin-top:8px;">알고리즘 스터디, 사이드 프로젝트</p></div>
+      <div class="club-card"><div class="club-icon">🎨</div><h3 class="club-name">디자인 스튜디오</h3><p class="club-members">👥 32명</p><p style="font-size:13px;color:var(--text-light);margin-top:8px;">UX 리서치, 디자인 챌린지</p></div>
+      <div class="club-card"><div class="club-icon">📸</div><h3 class="club-name">사진 & 영상</h3><p class="club-members">👥 28명</p><p style="font-size:13px;color:var(--text-light);margin-top:8px;">교내 행사 촬영, 단편영화 제작</p></div>
+      <div class="club-card"><div class="club-icon">🎵</div><h3 class="club-name">밴드부</h3><p class="club-members">👥 20명</p><p style="font-size:13px;color:var(--text-light);margin-top:8px;">축제 공연, 정기 버스킹</p></div>
+      <div class="club-card"><div class="club-icon">⚽</div><h3 class="club-name">스포츠 클럽</h3><p class="club-members">👥 60명</p><p style="font-size:13px;color:var(--text-light);margin-top:8px;">축구, 농구, 배드민턴</p></div>
+      <div class="club-card"><div class="club-icon">📚</div><h3 class="club-name">독서 토론</h3><p class="club-members">👥 18명</p><p style="font-size:13px;color:var(--text-light);margin-top:8px;">매월 주제 도서 선정 토론</p></div>
+      <div class="club-card"><div class="club-icon">🤖</div><h3 class="club-name">AI 연구회</h3><p class="club-members">👥 25명</p><p style="font-size:13px;color:var(--text-light);margin-top:8px;">논문 리뷰, AI 프로젝트</p></div>
+      <div class="club-card"><div class="club-icon">🌏</div><h3 class="club-name">영어 스피치</h3><p class="club-members">👥 22명</p><p style="font-size:13px;color:var(--text-light);margin-top:8px;">영어 토론, 프레젠테이션</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 갤러리 -->
+<section id="gallery" class="section-padding dark-section">
+  <div class="container">
+    <div class="section-header light">
+      <span class="section-badge">갤러리</span>
+      <h2 class="section-title">생생한 <span class="gradient-text">캠퍼스 사진</span></h2>
+    </div>
+    <div class="gallery-masonry">
+      <div class="gallery-item"><div class="gallery-item-inner"><div class="gallery-img" style="height:200px;background:linear-gradient(135deg,#667eea,#764ba2);">🎭</div><div class="gallery-overlay"><span>봄 축제</span></div></div></div>
+      <div class="gallery-item"><div class="gallery-item-inner"><div class="gallery-img" style="height:280px;background:linear-gradient(135deg,#f093fb,#f5576c);">🎨</div><div class="gallery-overlay"><span>작품 전시</span></div></div></div>
+      <div class="gallery-item"><div class="gallery-item-inner"><div class="gallery-img" style="height:200px;background:linear-gradient(135deg,#4facfe,#00f2fe);">💡</div><div class="gallery-overlay"><span>해커톤</span></div></div></div>
+      <div class="gallery-item"><div class="gallery-item-inner"><div class="gallery-img" style="height:300px;background:linear-gradient(135deg,#43e97b,#38f9d7);">⚽</div><div class="gallery-overlay"><span>체육 대회</span></div></div></div>
+      <div class="gallery-item"><div class="gallery-item-inner"><div class="gallery-img" style="height:200px;background:linear-gradient(135deg,#fa709a,#fee140);">🎓</div><div class="gallery-overlay"><span>졸업식</span></div></div></div>
+      <div class="gallery-item"><div class="gallery-item-inner"><div class="gallery-img" style="height:240px;background:linear-gradient(135deg,#a18cd1,#fbc2eb);">🌏</div><div class="gallery-overlay"><span>해외 연수</span></div></div></div>
+      <div class="gallery-item"><div class="gallery-item-inner"><div class="gallery-img" style="height:220px;background:linear-gradient(135deg,#fccb90,#d57eeb);">🏆</div><div class="gallery-overlay"><span>시상식</span></div></div></div>
+      <div class="gallery-item"><div class="gallery-item-inner"><div class="gallery-img" style="height:260px;background:linear-gradient(135deg,#e0c3fc,#8ec5fc);">📚</div><div class="gallery-overlay"><span>도서관</span></div></div></div>
+      <div class="gallery-item"><div class="gallery-item-inner"><div class="gallery-img" style="height:200px;background:linear-gradient(135deg,#f6d365,#fda085);">🎵</div><div class="gallery-overlay"><span>밴드 공연</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom"><div class="container"><p>© 2024 LGY School. All Rights Reserved. | <a href="index.html">홈으로</a></p></div></div>
+</footer>
+<button class="scroll-top-btn" id="scroll-top-btn">↑</button>
+<script src="js/main.js"></script>
+</body>
+</html>

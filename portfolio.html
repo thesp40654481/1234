@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>나의 포트폴리오 - LGY 스쿨</title>
+  <meta name="description" content="LGY 스쿨 학생들의 우수 포트폴리오를 소개합니다."/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .filter-bar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+    .filter-btn{padding:8px 24px;border-radius:50px;border:2px solid var(--border);font-weight:600;font-size:14px;cursor:pointer;background:#fff;transition:var(--transition);}
+    .filter-btn.active,.filter-btn:hover{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-color:transparent;}
+    .pf-full-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .pf-full-item{border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid var(--border);transition:var(--transition);}
+    .pf-full-item:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);}
+    .pf-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;}
+    .pf-tag{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px;background:rgba(255,255,255,0.9);color:var(--text);}
+    .pf-full-body{padding:24px;}
+    .pf-full-body h3{font-size:18px;font-weight:800;margin-bottom:8px;}
+    .pf-full-body p{font-size:14px;color:var(--text-light);line-height:1.7;margin-bottom:16px;}
+    .pf-tech-tags{display:flex;gap:8px;flex-wrap:wrap;}
+    .pf-tech-tag{font-size:11px;background:rgba(102,126,234,0.1);color:#667eea;padding:4px 10px;border-radius:50px;font-weight:600;}
+    .profile-section{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start;}
+    .profile-card{background:#fff;border-radius:var(--radius);padding:36px;box-shadow:var(--shadow);border:1px solid var(--border);text-align:center;}
+    .profile-avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:52px;}
+    .profile-name{font-size:24px;font-weight:900;margin-bottom:4px;}
+    .profile-role{font-size:15px;color:var(--text-light);margin-bottom:20px;}
+    .contact-links{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+    .contact-link{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--bg);border-radius:10px;border:1px solid var(--border);font-size:14px;color:var(--text);transition:var(--transition);}
+    .contact-link:hover{border-color:var(--primary-light);color:var(--primary-light);}
+  </style>
+</head>
+<body>
+<header id="main-header" class="header">
+  <nav class="navbar"><div class="container"><div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">L</div><div class="logo-text"><span class="logo-main">LGY SCHOOL</span><span class="logo-sub">미래를 향한 배움의 공간</span></div></a>
+    <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
+    <ul class="nav-menu" id="nav-menu">
+      <li class="nav-item"><a href="school-intro.html" class="nav-link">학교소개</a></li>
+      <li class="nav-item"><a href="department.html" class="nav-link">학과소개</a></li>
+      <li class="nav-item"><a href="portfolio.html" class="nav-link" style="color:var(--primary-light)">나의 포트폴리오</a></li>
+      <li class="nav-item"><a href="companies.html" class="nav-link">관련회사</a></li>
+      <li class="nav-item"><a href="school-life.html" class="nav-link">학교생활</a></li>
+      <li class="nav-item"><a href="board.html" class="nav-link">게시판</a></li>
+    </ul>
+  </div></div></nav>
+</header>
+
+<section class="page-hero" style="background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);">
+  <div class="page-hero-content">
+    <span class="page-hero-badge">PORTFOLIO</span>
+    <h1>나의 포트폴리오</h1>
+    <p>학생들의 창의적인 프로젝트와 작품 모음</p>
+  </div>
+</section>
+
+<!-- 프로필 & 스킬 -->
+<section id="skills" class="section-padding">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">PROFILE & SKILLS</span>
+      <h2 class="section-title">소개 & <span class="gradient-text">보유 스킬</span></h2>
+    </div>
+    <div class="profile-section">
+      <div>
+        <div class="profile-card">
+          <div class="profile-avatar">👨‍💻</div>
+          <h3 class="profile-name">김LGY</h3>
+          <p class="profile-role">Full-Stack Developer & Designer</p>
+          <p style="font-size:14px;color:var(--text-light);line-height:1.8;">LGY 스쿨 IT학과 재학 중. 웹 개발과 UI/UX 디자인을 전공하며 다양한 프로젝트를 진행하고 있습니다.</p>
+          <div class="contact-links" id="contact">
+            <a href="mailto:lgy@lgyschool.ac.kr" class="contact-link">✉️ lgy@lgyschool.ac.kr</a>
+            <a href="#" class="contact-link">🐱 github.com/lgy-school</a>
+            <a href="#" class="contact-link">💼 linkedin.com/in/lgy</a>
+            <a href="#" class="contact-link">📱 010-1234-5678</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:22px;font-weight:800;margin-bottom:28px;">기술 스택</h3>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-weight:600;display:flex;gap:8px;align-items:center;"><span class="skill-tag">⚛️ React.js</span></span><span style="color:var(--text-light);font-size:14px;">92%</span></div><div class="skill-bar-wrap"><div class="skill-bar" data-width="92%" style="background:linear-gradient(135deg,#667eea,#764ba2)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-weight:600;display:flex;gap:8px;"><span class="skill-tag">🟢 Node.js</span></span><span style="color:var(--text-light);font-size:14px;">85%</span></div><div class="skill-bar-wrap"><div class="skill-bar" data-width="85%" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-weight:600;display:flex;gap:8px;"><span class="skill-tag">🐍 Python</span></span><span style="color:var(--text-light);font-size:14px;">80%</span></div><div class="skill-bar-wrap"><div class="skill-bar" data-width="80%" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-weight:600;display:flex;gap:8px;"><span class="skill-tag">🎨 Figma</span></span><span style="color:var(--text-light);font-size:14px;">88%</span></div><div class="skill-bar-wrap"><div class="skill-bar" data-width="88%" style="background:linear-gradient(135deg,#f093fb,#f5576c)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-weight:600;display:flex;gap:8px;"><span class="skill-tag">🔥 Firebase</span></span><span style="color:var(--text-light);font-size:14px;">75%</span></div><div class="skill-bar-wrap"><div class="skill-bar" data-width="75%" style="background:linear-gradient(135deg,#fa709a,#fee140)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 프로젝트 -->
+<section id="projects" class="section-padding" style="background:var(--bg);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">PROJECTS</span>
+      <h2 class="section-title">나의 <span class="gradient-text">프로젝트</span></h2>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPf(this,'all')">전체</button>
+      <button class="filter-btn" onclick="filterPf(this,'web')">웹 개발</button>
+      <button class="filter-btn" onclick="filterPf(this,'design')">디자인</button>
+      <button class="filter-btn" onclick="filterPf(this,'ai')">AI</button>
+      <button class="filter-btn" onclick="filterPf(this,'mobile')">모바일</button>
+    </div>
+    <div class="pf-full-grid" id="pf-grid">
+      <div class="pf-full-item" data-cat="web">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#667eea,#764ba2)">🛒<span class="pf-tag">웹 개발</span></div>
+        <div class="pf-full-body">
+          <h3>쇼핑몰 플랫폼</h3>
+          <p>React와 Node.js를 이용한 풀스택 쇼핑몰. Firebase로 실시간 재고 관리 및 결제 시스템 구현.</p>
+          <div class="pf-tech-tags"><span class="pf-tech-tag">React</span><span class="pf-tech-tag">Node.js</span><span class="pf-tech-tag">Firebase</span><span class="pf-tech-tag">Stripe</span></div>
+        </div>
+      </div>
+      <div class="pf-full-item" data-cat="design">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#f093fb,#f5576c)">🎨<span class="pf-tag">디자인</span></div>
+        <div class="pf-full-body">
+          <h3>브랜드 아이덴티티 디자인</h3>
+          <p>스타트업을 위한 로고, 명함, 브로셔 등 전체적인 브랜드 아이덴티티 디자인 작업.</p>
+          <div class="pf-tech-tags"><span class="pf-tech-tag">Illustrator</span><span class="pf-tech-tag">Photoshop</span><span class="pf-tech-tag">Figma</span></div>
+        </div>
+      </div>
+      <div class="pf-full-item" data-cat="ai">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">🤖<span class="pf-tag">AI</span></div>
+        <div class="pf-full-body">
+          <h3>AI 챗봇 서비스</h3>
+          <p>NLP 기술을 활용한 고객 서비스 챗봇. TensorFlow로 의도 분류 모델을 개발하고 배포.</p>
+          <div class="pf-tech-tags"><span class="pf-tech-tag">Python</span><span class="pf-tech-tag">TensorFlow</span><span class="pf-tech-tag">FastAPI</span></div>
+        </div>
+      </div>
+      <div class="pf-full-item" data-cat="mobile">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">📱<span class="pf-tag">모바일</span></div>
+        <div class="pf-full-body">
+          <h3>학교 생활 앱</h3>
+          <p>재학생을 위한 시간표, 공지사항, 성적 확인 모바일 앱. React Native로 iOS/Android 동시 개발.</p>
+          <div class="pf-tech-tags"><span class="pf-tech-tag">React Native</span><span class="pf-tech-tag">Firebase</span><span class="pf-tech-tag">Redux</span></div>
+        </div>
+      </div>
+      <div class="pf-full-item" data-cat="web">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#fa709a,#fee140)">📊<span class="pf-tag">웹 개발</span></div>
+        <div class="pf-full-body">
+          <h3>마케팅 대시보드</h3>
+          <p>실시간 마케팅 데이터 시각화 대시보드. Chart.js와 D3.js로 다양한 차트와 KPI를 표시.</p>
+          <div class="pf-tech-tags"><span class="pf-tech-tag">Vue.js</span><span class="pf-tech-tag">Chart.js</span><span class="pf-tech-tag">D3.js</span></div>
+        </div>
+      </div>
+      <div class="pf-full-item" data-cat="design">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">🎬<span class="pf-tag">디자인</span></div>
+        <div class="pf-full-body">
+          <h3>학교 홍보 영상</h3>
+          <p>LGY 스쿨 입학 홍보를 위한 2분 분량의 모션 그래픽 영상. Adobe Premiere와 After Effects 활용.</p>
+          <div class="pf-tech-tags"><span class="pf-tech-tag">Premiere Pro</span><span class="pf-tech-tag">After Effects</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom"><div class="container"><p>© 2024 LGY School. All Rights Reserved. | <a href="index.html">홈으로</a></p></div></div>
+</footer>
+<button class="scroll-top-btn" id="scroll-top-btn">↑</button>
+<script src="js/main.js"></script>
+<script>
+function filterPf(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pf-full-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = 'block';
+      item.style.animation = 'fadeInUp 0.4s ease';
+    } else { item.style.display = 'none'; }
+  });
+}
+</script>
+</body>
+</html>

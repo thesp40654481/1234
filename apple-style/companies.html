@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>관련회사 - LGY 스쿨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .co-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:980px;margin:0 auto;}
+    .co-card{background:var(--light-gray);border-radius:18px;padding:32px 24px;text-align:center;cursor:pointer;transition:transform 0.2s;border:1px solid transparent;}
+    .co-card:hover{transform:translateY(-4px);border-color:var(--blue);}
+    .co-emoji{font-size:44px;margin-bottom:14px;}
+    .co-name{font-size:20px;font-weight:700;margin-bottom:6px;letter-spacing:-0.3px;}
+    .co-sector{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:#e8f0fe;color:#1d4ed8;margin-bottom:12px;}
+    .co-desc{font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:16px;}
+    .co-jobs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+    .co-job{font-size:11px;background:#fff;border:1px solid var(--border);padding:3px 8px;border-radius:20px;color:var(--gray);}
+    .ticker-wrap{overflow:hidden;padding:24px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:48px 0;}
+    .ticker-track{display:flex;gap:32px;width:max-content;animation:ticker 25s linear infinite;}
+    .ticker-item{font-size:15px;font-weight:600;color:var(--black);background:var(--light-gray);padding:10px 24px;border-radius:50px;white-space:nowrap;}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .intern-tbl{width:100%;border-collapse:collapse;max-width:980px;margin:0 auto;}
+    .intern-tbl th{padding:12px 16px;font-size:13px;font-weight:600;color:var(--gray);border-bottom:1px solid var(--border);text-align:left;}
+    .intern-tbl td{padding:14px 16px;font-size:14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+    .intern-tbl tr:hover td{background:var(--light-gray);}
+    .st-open{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:#dcfce7;color:#16a34a;}
+    .st-soon{background:#fef9c3;color:#854d0e;}
+    .st-closed{background:#f1f5f9;color:#94a3b8;}
+    .stat-bar{background:var(--black);color:#fff;border-radius:24px;padding:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;max-width:980px;margin:0 auto 60px;}
+    .stat-bar .n{font-size:40px;font-weight:700;letter-spacing:-1px;margin-bottom:4px;}
+    .stat-bar .l{font-size:13px;color:rgba(255,255,255,0.6);}
+  </style>
+</head>
+<body>
+<nav class="apple-nav" id="apple-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">🎓 LGY</a>
+    <div class="nav-links">
+      <a href="school-intro.html" class="nav-link">학교소개</a>
+      <a href="department.html" class="nav-link">학과소개</a>
+      <a href="portfolio.html" class="nav-link">포트폴리오</a>
+      <a href="companies.html" class="nav-link" style="opacity:1;font-weight:600;">관련회사</a>
+      <a href="school-life.html" class="nav-link">학교생활</a>
+      <a href="board.html" class="nav-link">게시판</a>
+    </div>
+    <div class="nav-icons"><span class="nav-icon">🔍</span></div>
+  </div>
+</nav>
+
+<section class="page-hero-apple" style="background:var(--light-gray);border-bottom:1px solid var(--border);">
+  <p class="eyebrow">PARTNER COMPANIES</p>
+  <h1>관련회사</h1>
+  <p class="sub">50개 이상의 협력 기업과 함께하는<br/>취업 연계 네트워크.</p>
+</section>
+
+<section style="padding:60px 20px;">
+  <div style="max-width:980px;margin:0 auto;">
+    <div class="stat-bar">
+      <div><div class="n">50<span style="font-size:24px;font-weight:400;">+</span></div><div class="l">협력 기업 수</div></div>
+      <div><div class="n">98<span style="font-size:24px;font-weight:400;">%</span></div><div class="l">협력사 취업률</div></div>
+      <div><div class="n">200<span style="font-size:24px;font-weight:400;">+</span></div><div class="l">연간 인턴십</div></div>
+      <div><div class="n">5억<span style="font-size:24px;font-weight:400;">+</span></div><div class="l">졸업생 평균 연봉</div></div>
+    </div>
+
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <span class="ticker-item">🏢 삼성전자</span><span class="ticker-item">💻 LG CNS</span>
+        <span class="ticker-item">🌐 카카오</span><span class="ticker-item">🔍 네이버</span>
+        <span class="ticker-item">📦 쿠팡</span><span class="ticker-item">🚗 현대모비스</span>
+        <span class="ticker-item">🎮 넥슨</span><span class="ticker-item">📡 SK텔레콤</span>
+        <span class="ticker-item">✈️ 대한항공</span><span class="ticker-item">🏦 KB국민은행</span>
+        <span class="ticker-item">🏢 삼성전자</span><span class="ticker-item">💻 LG CNS</span>
+        <span class="ticker-item">🌐 카카오</span><span class="ticker-item">🔍 네이버</span>
+        <span class="ticker-item">📦 쿠팡</span><span class="ticker-item">🚗 현대모비스</span>
+        <span class="ticker-item">🎮 넥슨</span><span class="ticker-item">📡 SK텔레콤</span>
+        <span class="ticker-item">✈️ 대한항공</span><span class="ticker-item">🏦 KB국민은행</span>
+      </div>
+    </div>
+
+    <h2 style="font-size:28px;font-weight:700;letter-spacing:-0.5px;margin-bottom:32px;" id="partners">주요 협력 기업</h2>
+    <div class="co-grid">
+      <div class="co-card"><div class="co-emoji">🏢</div><h3 class="co-name">삼성전자</h3><span class="co-sector">IT / 전자</span><p class="co-desc">세계 최대 전자기업. IT학과 채용 연계 협약. 매년 10명 이상 채용.</p><div class="co-jobs"><span class="co-job">SW 개발</span><span class="co-job">AI 연구</span><span class="co-job">UX 디자인</span></div></div>
+      <div class="co-card"><div class="co-emoji">💻</div><h3 class="co-name">LG CNS</h3><span class="co-sector">IT 서비스</span><p class="co-desc">클라우드, AI, DX 분야 인턴십 및 채용 연계 프로그램 운영.</p><div class="co-jobs"><span class="co-job">클라우드</span><span class="co-job">DX</span><span class="co-job">데이터 분석</span></div></div>
+      <div class="co-card"><div class="co-emoji">🌐</div><h3 class="co-name">카카오</h3><span class="co-sector">플랫폼</span><p class="co-desc">서비스 기획, 개발, 디자인 분야 협력. UI/UX 인턴십 상시 운영.</p><div class="co-jobs"><span class="co-job">서비스 기획</span><span class="co-job">UI/UX</span><span class="co-job">백엔드</span></div></div>
+      <div class="co-card"><div class="co-emoji">🔍</div><h3 class="co-name">네이버</h3><span class="co-sector">검색 / AI</span><p class="co-desc">CLOVA AI 프로젝트 협력. AI & 클라우드 기술 선도 기업.</p><div class="co-jobs"><span class="co-job">AI 연구</span><span class="co-job">검색 개발</span><span class="co-job">웹 개발</span></div></div>
+      <div class="co-card"><div class="co-emoji">📦</div><h3 class="co-name">쿠팡</h3><span class="co-sector">이커머스</span><p class="co-desc">물류 IT 및 데이터 분야 채용 연계. 연 20명 이상 채용 실적.</p><div class="co-jobs"><span class="co-job">물류 IT</span><span class="co-job">데이터</span><span class="co-job">운영 기획</span></div></div>
+      <div class="co-card"><div class="co-emoji">🎮</div><h3 class="co-name">넥슨</h3><span class="co-sector">게임</span><p class="co-desc">게임 개발, 그래픽 아트, 기획 분야 인턴십 운영.</p><div class="co-jobs"><span class="co-job">게임 개발</span><span class="co-job">그래픽</span><span class="co-job">게임 기획</span></div></div>
+    </div>
+
+    <h2 style="font-size:28px;font-weight:700;letter-spacing:-0.5px;margin:60px 0 24px;" id="internship">인턴십 모집</h2>
+    <div style="background:#fff;border-radius:18px;border:1px solid var(--border);overflow:hidden;">
+      <table class="intern-tbl">
+        <thead><tr><th>기업</th><th>직무</th><th>기간</th><th>지원 자격</th><th>상태</th><th>지원</th></tr></thead>
+        <tbody>
+          <tr><td>🏢 삼성전자</td><td>SW 개발 인턴</td><td>2024.09~2025.02</td><td>IT학과 3학년↑</td><td><span class="st-open">모집 중</span></td><td><a href="board.html" class="btn-apple btn-apple-blue" style="padding:5px 14px;font-size:12px;">지원</a></td></tr>
+          <tr><td>🌐 카카오</td><td>UI/UX 디자인 인턴</td><td>2024.10~2025.03</td><td>디자인학과 2학년↑</td><td><span class="st-open">모집 중</span></td><td><a href="board.html" class="btn-apple btn-apple-blue" style="padding:5px 14px;font-size:12px;">지원</a></td></tr>
+          <tr><td>🔍 네이버</td><td>AI 연구 인턴</td><td>2024.11~2025.04</td><td>IT학과 4학년</td><td><span class="st-soon st-open">모집 예정</span></td><td><span style="font-size:12px;color:var(--gray);">알림 신청</span></td></tr>
+          <tr><td>💻 LG CNS</td><td>클라우드 인턴</td><td>2025.01~2025.06</td><td>IT/경영 3학년↑</td><td><span class="st-soon st-open">모집 예정</span></td><td><span style="font-size:12px;color:var(--gray);">알림 신청</span></td></tr>
+          <tr><td>🎮 넥슨</td><td>게임 기획 인턴</td><td>2024.07~2024.12</td><td>전 학과 2학년↑</td><td><span class="st-closed st-open">마감</span></td><td><span style="font-size:12px;color:var(--gray);">마감</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="apple-footer">
+  <div class="footer-links-row">
+    <a href="index.html">홈</a><a href="school-intro.html">학교소개</a>
+    <a href="department.html">학과소개</a><a href="portfolio.html">포트폴리오</a>
+    <a href="school-life.html">학교생활</a><a href="board.html">게시판</a>
+  </div>
+  <div class="footer-bottom"><span>© 2024 LGY School.</span></div>
+</footer>
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="js/main.js"></script>
+</body>
+</html>
